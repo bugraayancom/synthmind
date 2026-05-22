@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "synthmind: Synthetic patients and psychotherapy-protocol simulation for clinical psychology"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: "Ayan"
+    given-names: "Buğra"
+    email: "bugraayan.com@gmail.com"
+    affiliation: "Independent Researcher, Ankara"
+    website: "https://bugraayan.com"
+repository-code: "https://github.com/bugraayancom/synthmind"
+license: MIT
+version: "0.1.0"
+date-released: "2026-05-22"
+keywords:
+  - clinical-psychology
+  - psychotherapy
+  - synthetic-patients
+  - simulation
+  - randomised-controlled-trial
+  - causal-inference
+  - mental-health
+abstract: >
+  synthmind is a Python library for generating clinically realistic
+  synthetic patients with mental-health conditions and simulating
+  psychotherapy protocols (CBT, DBT, PE, EMDR, IPT, ACT, MBCT,
+  psychodynamic). It includes RCT engines, causal-inference tools,
+  reliable-change indices, OSCE-style teaching cases, and a Streamlit
+  interface. Intended for research and teaching only — not clinical
+  decision-making.

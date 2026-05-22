@@ -1,0 +1,8 @@
+streamlit>=1.32
+plotly>=5.18
+matplotlib>=3.7
+pandas>=2.0
+numpy>=1.23
+scipy>=1.10
+networkx>=3.0
+synthmind @ git+https://github.com/bugraayancom/synthmind.git@main

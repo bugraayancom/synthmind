@@ -1,0 +1,108 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synthmind"
+version = "0.1.0"
+description = "Synthetic patients and psychotherapy-protocol simulation for clinical psychology research and teaching."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Buğra Ayan", email = "bugraayan.com@gmail.com" }
+]
+keywords = [
+    "clinical-psychology",
+    "psychotherapy",
+    "synthetic-patients",
+    "simulation",
+    "rct",
+    "causal-inference",
+    "mental-health",
+    "education",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=2.0",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+viz = ["matplotlib>=3.7"]
+causal = ["networkx>=3.0"]
+app = [
+    "streamlit>=1.32",
+    "plotly>=5.18",
+    "matplotlib>=3.7",
+]
+docs = [
+    "sphinx>=7.0",
+    "furo>=2024.01.29",
+    "myst-parser>=2.0",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "pre-commit>=3.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/bugraayancom/synthmind"
+Documentation = "https://github.com/bugraayancom/synthmind/tree/main/docs"
+Issues = "https://github.com/bugraayancom/synthmind/issues"
+Author = "https://bugraayan.com"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["synthmind*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Mathematical notation (X for design matrix) and PHQ-9-style biomarker
+# field naming (cortisol_am_nmol_L) intentionally use mixed case.
+"src/synthmind/causal/dag.py" = ["B007"]
+"src/synthmind/causal/ate.py" = ["N803", "N806"]
+"src/synthmind/patients/biomarkers.py" = ["N815"]
+"src/synthmind/stats/ancova.py" = ["N806"]
+"src/synthmind/trials/result.py" = ["N806"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+ignore_missing_imports = true
+warn_unused_ignores = false
+warn_redundant_casts = true
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: marks tests as slow (deselected by default)",
+]
+addopts = "-ra --strict-markers -m 'not slow'"
+testpaths = ["tests"]
